@@ -1,0 +1,104 @@
+<Window x:Class="ImageSpace.Wpf.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="ImageSpace" Width="1100" Height="680" MinWidth="780" MinHeight="460"
+  WindowStartupLocation="CenterScreen" PreviewKeyDown="KeyPressed"
+  Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource TextBrush}">
+    <!-- Блок: Цвета и общие свойства элементов. -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#202630"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#191E27"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#EAEFF8"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#A6B6CB"/>
+        <SolidColorBrush x:Key="ImageBrush" Color="#0B0E13"/>
+        <SolidColorBrush x:Key="LinkBrush" Color="#87CEFA"/>
+        <SolidColorBrush x:Key="GridBrush" Color="#333D4C"/>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="2"/>
+        </Style>
+        <Style TargetType="MenuItem">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Padding" Value="8,5"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource GridBrush}"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Padding" Value="3"/>
+        </Style>
+    </Window.Resources>
+    <!-- Блок: Пять частей главного окна. -->
+    <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" Padding="12,7">
+            <TextBlock x:Name="Heading" Text="ImageSpace" FontWeight="SemiBold"/>
+        </Border>
+        <!-- Блок: Кнопки и меню; Tag задаёт действие, Click вызывает общий обработчик. -->
+        <WrapPanel DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" Margin="0,1" VerticalAlignment="Center">
+            <Button Content="Открыть…" Tag="open" Click="CommandClick" ToolTip="Ctrl+O"/>
+            <Menu Background="{DynamicResource SurfaceBrush}" VerticalAlignment="Center">
+                <MenuItem Header="Файл">
+                    <MenuItem Header="Загрузить сеанс…" Tag="load" Click="CommandClick"/>
+                    <MenuItem Header="Сохранить сеанс…" Tag="save" Click="CommandClick"/>
+                    <MenuItem Header="Переименовать (F2)…" Tag="rename" Click="CommandClick"/>
+                    <MenuItem Header="Удалить в корзину (Del)…" Tag="delete" Click="CommandClick"/>
+                    <MenuItem Header="Сменить тему (T)" Tag="theme" Click="CommandClick"/>
+                    <MenuItem Header="Выход" Tag="exit" Click="CommandClick"/>
+                </MenuItem>
+            </Menu>
+            <Button Content="|‹" Tag="first" Click="CommandClick" ToolTip="Первое изображение"/>
+            <Button Content="‹" Tag="prev" Click="CommandClick" ToolTip="Предыдущее изображение"/>
+            <Button Content="›" Tag="next" Click="CommandClick" ToolTip="Следующее изображение"/>
+            <Button Content="›|" Tag="last" Click="CommandClick" ToolTip="Последнее изображение"/>
+            <Button Content="−" Tag="out" Click="CommandClick"/>
+            <Button Content="+" Tag="in" Click="CommandClick"/>
+            <Button Content="100%" Tag="actual" Click="CommandClick"/>
+            <Button Content="Вписать" Tag="fit" Click="CommandClick"/>
+            <Menu Background="{DynamicResource SurfaceBrush}" VerticalAlignment="Center">
+                <MenuItem Header="Повернуть / отразить">
+                    <MenuItem Header="Вправо на 90° (R)" Tag="right" Click="CommandClick"/>
+                    <MenuItem Header="Влево на 90° (Shift+R)" Tag="left" Click="CommandClick"/>
+                    <MenuItem Header="Горизонтально (H)" Tag="flipX" Click="CommandClick"/>
+                    <MenuItem Header="Вертикально (V)" Tag="flipY" Click="CommandClick"/>
+                </MenuItem>
+            </Menu>
+            <Button Content="Сведения" Tag="details" Click="CommandClick"/>
+            <Button Content="Экран" Tag="screen" Click="CommandClick"/>
+            <Button Content="Справка" Tag="help" Click="CommandClick"/>
+        </WrapPanel>
+        <!-- Блок: Свойства файла и четыре графика. -->
+        <Grid x:Name="Details" DockPanel.Dock="Top" Height="166" Margin="4" Background="{DynamicResource PanelBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40*"/>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="15*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="8,4">
+                <TextBlock x:Name="Description" Text="Сведения о файле" TextWrapping="Wrap"/>
+                <Button x:Name="MapButton" Content="Открыть на карте" Tag="map" Click="CommandClick" HorizontalAlignment="Left" Foreground="{DynamicResource LinkBrush}"/>
+            </StackPanel>
+            <GroupBox Header="Яркость" Grid.Column="1"><DockPanel><Grid DockPanel.Dock="Bottom"><TextBlock Text="0" HorizontalAlignment="Left" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="255" HorizontalAlignment="Right" Foreground="{DynamicResource MutedBrush}"/></Grid><Viewbox Stretch="Fill"><Canvas Width="256" Height="100"><Path x:Name="BrightnessPath" Stroke="{DynamicResource TextBrush}"/></Canvas></Viewbox></DockPanel></GroupBox>
+            <GroupBox Header="R · красный" Grid.Column="2"><DockPanel><Grid DockPanel.Dock="Bottom"><TextBlock Text="0" HorizontalAlignment="Left" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="255" HorizontalAlignment="Right" Foreground="{DynamicResource MutedBrush}"/></Grid><Viewbox Stretch="Fill"><Canvas Width="256" Height="100"><Path x:Name="RedPath" Stroke="IndianRed"/></Canvas></Viewbox></DockPanel></GroupBox>
+            <GroupBox Header="G · зелёный" Grid.Column="3"><DockPanel><Grid DockPanel.Dock="Bottom"><TextBlock Text="0" HorizontalAlignment="Left" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="255" HorizontalAlignment="Right" Foreground="{DynamicResource MutedBrush}"/></Grid><Viewbox Stretch="Fill"><Canvas Width="256" Height="100"><Path x:Name="GreenPath" Stroke="MediumSeaGreen"/></Canvas></Viewbox></DockPanel></GroupBox>
+            <GroupBox Header="B · синий" Grid.Column="4"><DockPanel><Grid DockPanel.Dock="Bottom"><TextBlock Text="0" HorizontalAlignment="Left" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="255" HorizontalAlignment="Right" Foreground="{DynamicResource MutedBrush}"/></Grid><Viewbox Stretch="Fill"><Canvas Width="256" Height="100"><Path x:Name="BluePath" Stroke="CornflowerBlue"/></Canvas></Viewbox></DockPanel></GroupBox>
+        </Grid>
+        <!-- Блок: Нижняя строка показывает координаты и RGB пикселя. -->
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}" Padding="12,6">
+            <TextBlock x:Name="Status" Text="Колесо — масштаб; левая кнопка — перемещение; F1 — справка" Foreground="{DynamicResource MutedBrush}"/>
+        </Border>
+        <!-- Блок: Область фотографии и события мыши. -->
+        <Grid x:Name="Viewport" ClipToBounds="True" Background="{DynamicResource ImageBrush}"
+              SizeChanged="ViewportChanged" MouseWheel="Wheel" MouseLeftButtonDown="StartDrag"
+              MouseLeftButtonUp="EndDrag" MouseMove="MoveMouse" LostMouseCapture="LostDrag" MouseLeave="LeaveMouse">
+            <Canvas x:Name="PhotoSurface" IsHitTestVisible="False">
+                <Image x:Name="Picture" Stretch="Fill" SnapsToDevicePixels="True"/>
+            </Canvas>
+            <TextBlock x:Name="Hint" Text="Откройте изображение" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" IsHitTestVisible="False"/>
+        </Grid>
+    </DockPanel>
+</Window>

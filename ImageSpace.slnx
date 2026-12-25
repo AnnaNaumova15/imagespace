@@ -1,0 +1,8 @@
+<Solution>
+  <!-- Блок: Графический проект для просмотра фотографий -->
+  <Project Path="ImageSpace.Wpf/ImageSpace.Wpf.csproj" />
+  <!-- Блок: Основная библиотека обработки фотографий -->
+  <Project Path="ImageSpace.Core/ImageSpace.Core.csproj" />
+  <!-- Блок: Консольный проект -->
+  <Project Path="ImageSpace.Cli/ImageSpace.Cli.csproj" />
+</Solution>

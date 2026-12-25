@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "ImageSpace.Wpf/1.0.0": {
+        "dependencies": {
+          "ImageSpace.Core": "1.0.0"
+        },
+        "runtime": {
+          "ImageSpace.Wpf.dll": {}
+        }
+      },
+      "ImageSpace.Core/1.0.0": {
+        "runtime": {
+          "ImageSpace.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ImageSpace.Wpf/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ImageSpace.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

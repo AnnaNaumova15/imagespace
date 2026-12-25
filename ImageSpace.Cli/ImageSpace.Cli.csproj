@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Блок: Настройки консольного приложения -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <!-- Блок: Подключение основной библиотеки ImageSpace.Core -->
+  <ItemGroup>
+    <ProjectReference Include="../ImageSpace.Core/ImageSpace.Core.csproj" />
+  </ItemGroup>
+</Project>
